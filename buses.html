@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Buses - RedBus Clone</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            flex-direction: column; /* Column layout */
+            min-height: 100vh; /* Full height of the viewport */
+            margin: 0; /* Remove default margin */
+        }
+
+        header {
+            background-color: red;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            width: 100%; /* Full width */
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 600px;
+            margin-top: 20px; /* Adjust margin for spacing */
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column; /* Stack children vertically */
+            align-items: stretch; /* Full width for children */
+        }
+
+        input, button {
+            padding: 10px;
+            margin-top: 10px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .bus-results {
+            margin-top: 30px;
+            width: 100%; /* Full width for results */
+        }
+
+        .bus-card {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="redbuslogo.jpg" alt="RedBus Logo" width="40" height="40" />
+        <h1>RedBus Clone</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="buses.html">Search Buses</a>
+            <a href="booking.html">Booking</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Search Buses</h2>
+        <form id="busForm">
+            <label for="from">From:</label>
+            <input type="text" id="fromCity" placeholder="Source City" required>
+
+            <label for="to">To:</label>
+            <input type="text" id="toCity" placeholder="Destination City" required>
+
+            <label for="date">Date:</label>
+            <input type="date" id="travelDate" required>
+
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="bus-results" id="busResults">
+            <!-- Buses will appear here -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 RedBus Clone</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('busForm');
+        const results = document.getElementById('busResults');
+
+        const allBuses = [
+            { name: "APSRTC", price: "₹450" },
+            { name: "TSRTC Super Luxury", price: "₹550" },
+            { name: "Orange Travels", price: "₹600" },
+            { name: "Karnataka State Transport", price: "₹500" },
+            { name: "VRL Travels", price: "₹650" },
+            { name: "SRS Travels", price: "₹700" },
+            { name: "Neeta Travels", price: "₹800" },
+            { name: "KPN Travels", price: "₹750" }
+        ];
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Stop page reload
+
+            const from = document.getElementById('fromCity').value;
+            const to = document.getElementById('toCity').value;
+            const date = document.getElementById('travelDate').value;
+
+            results.innerHTML = ''; // Clear previous results
+
+            // Show results
+            if (from && to && date) {
+                const formattedDate = new Date(date).toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+
+                // Randomly select 3 different buses from the available options
+                const selectedBuses = [];
+                while (selectedBuses.length < 3) {
+                    const randomIndex = Math.floor(Math.random() * allBuses.length);
+                    const bus = allBuses[randomIndex];
+                    if (!selectedBuses.includes(bus)) {
+                        selectedBuses.push(bus);
+                    }
+                }
+
+                selectedBuses.forEach(bus => {
+                    const div = document.createElement('div');
+                    div.className = 'bus-card';
+                    div.innerHTML = `<strong>${bus.name}</strong><br>Route: ${from} to ${to}<br>Date: ${formattedDate}<br>Fare: ${bus.price}`;
+                    results.appendChild(div);
+                });
+            } else {
+                results.innerHTML = '<p style="color:red;">Please fill in all fields.</p>';
+            }
+        });
+    </script>
+
+</body>
+</html>
+```
+

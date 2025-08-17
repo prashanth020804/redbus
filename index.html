@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedBus Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: red; /* Full-page red background */
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            min-height: 100vh; /* Full height of the viewport */
+            margin: 0;
+            padding: 20px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px; /* Space between hero and nav */
+            width: 100%;
+            max-width: 1200px; /* Maximum width for larger screens */
+            margin: 0 auto; /* Center the wrapper */
+        }
+
+        .hero {
+            background-color: white;
+            color: black;
+            padding: 40px; /* Padding for the hero section */
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            width: 90%;
+            max-width: 800px; /* Maximum width for the hero section */
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        nav {
+            text-align: center;
+            width: 100%;
+            max-width: 800px; /* Maximum width for the nav */
+        }
+
+        nav a {
+            color: white; /* White link text */
+            text-decoration: none;
+            margin: 0 15px; /* Space between links */
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <div class="hero">
+            <h1>Welcome to RedBus Clone!</h1>
+            <p>Book your bus tickets online quickly and easily</p>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="buses.html">Search Buses</a>
+            <a href="booking.html">Booking</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</body>
+</html>
+```
